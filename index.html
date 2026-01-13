@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>صدقة جارية – استغفار</title>
+
+<style>
+body{
+    font-family: Tahoma, Arial;
+    background:#f6fdf9;
+    margin:0;
+    padding:0;
+}
+.container{
+    max-width:600px;
+    margin:40px auto;
+    background:#fff;
+    padding:25px;
+    text-align:center;
+    border-radius:12px;
+    box-shadow:0 0 10px #ddd;
+}
+h1{color:#2e7d32;}
+h3{color:#555;}
+button{
+    padding:14px 22px;
+    margin:10px;
+    border:none;
+    background:#2e7d32;
+    color:#fff;
+    font-size:17px;
+    border-radius:8px;
+    cursor:pointer;
+}
+button:hover{background:#1b5e20;}
+.counter{
+    font-size:20px;
+    margin-top:15px;
+}
+.ayah,.dua{
+    margin:15px 0;
+    color:#444;
+    line-height:1.8;
+}
+#msg{
+    color:#2e7d32;
+    margin-top:10px;
+    font-weight:bold;
+}
+.dark{
+    background:#121212;
+    color:#fff;
+}
+.dark .container{
+    background:#1e1e1e;
+}
+.dark .ayah,.dark .dua{color:#ddd;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🤍 صدقة جارية</h1>
+    <h3>استغفار ودعاء على روح</h3>
+    <h3>مقدمه من المهندس محمود ترابيس</h3>
+    <h2>المرحوم / محمد أحمد</h2>
+
+    <p class="ayah">
+        ﴿ رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالإِيمَانِ ﴾
+    </p>
+
+    <p class="dua">
+        اللهم اغفر له وارحمه، وعافه واعفُ عنه، وأكرم نزله، ووسّع مدخله
+    </p>
+
+    <button onclick="istighfar()">🤍 استغفرتُ الله</button>
+
+    <div class="counter">
+        عدد الاستغفارات: <span id="count">0</span>
+    </div>
+
+    <div id="msg"></div>
+
+    <button onclick="share()">📤 مشاركة</button>
+    <button onclick="toggleDark()">🌙 وضع ليلي</button>
+</div>
+
+<script>
+let count = localStorage.getItem("istighfarCount") || 0;
+document.getElementById("count").innerText = count;
+
+function istighfar(){
+    count++;
+    localStorage.setItem("istighfarCount", count);
+    document.getElementById("count").innerText = count;
+    document.getElementById("msg").innerText = "جزاك الله خيرًا 🤍";
+}
+
+function share(){
+    let text = 
+"قال ﷺ: من دعا لأخيه بظهر الغيب قال الملك: ولك بمثل\n\nاستغفر معنا على روح المرحوم:\n";
+    window.open("https://wa.me/?text=" + encodeURIComponent(text + location.href));
+}
+
+function toggleDark(){
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
